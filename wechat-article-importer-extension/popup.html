@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>公众号文章目录导入助手</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">WeChat Draft Importer</p>
+          <h1>文章目录导入</h1>
+        </div>
+        <span class="version">v0.1.2</span>
+      </header>
+
+      <section class="picker">
+        <label class="folderButton">
+          <input id="directoryInput" type="file" webkitdirectory multiple />
+          选择文章目录
+        </label>
+        <p id="status" class="status">选择包含 Markdown/HTML/TXT 和封面图的目录。</p>
+      </section>
+
+      <section class="metaGrid">
+        <label>
+          <span>标题</span>
+          <input id="titleInput" maxlength="64" placeholder="从 H1 或 frontmatter 自动识别" />
+        </label>
+        <label>
+          <span>作者</span>
+          <input id="authorInput" placeholder="站在树上看世界" />
+        </label>
+        <label class="wide">
+          <span>摘要</span>
+          <textarea id="digestInput" rows="2" maxlength="120" placeholder="自动从正文提取，可手动改"></textarea>
+        </label>
+      </section>
+
+      <section class="preview">
+        <div class="coverBox">
+          <img id="coverPreview" alt="" />
+          <div id="coverEmpty">封面预览</div>
+        </div>
+        <div class="stats">
+          <div><strong id="articleFile">-</strong><span>正文文件</span></div>
+          <div><strong id="imageCount">0</strong><span>正文图片</span></div>
+          <div><strong id="htmlBytes">0</strong><span>HTML bytes</span></div>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button id="fillDraft" class="primary" disabled>填入当前编辑页</button>
+        <button id="copyHtml" disabled>复制 HTML</button>
+        <button id="copyText" disabled>复制纯文本</button>
+        <button id="downloadCover" disabled>下载封面</button>
+        <button id="exportHtml" disabled>导出 HTML</button>
+      </section>
+
+      <section class="notes">
+        <h2>目录约定</h2>
+        <p>优先读取目录中的 <code>.md</code>，其次 <code>.html</code> / <code>.txt</code>。文件名包含 <code>cover</code>、<code>封面</code>、<code>poster</code> 的图片会作为封面。</p>
+        <p>正文图片会按 Markdown 引用转成可预览 HTML。微信后台若拦截本地图片，插件会保留文件名提示，发文前需要在编辑器里检查图片是否已上传成功。</p>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

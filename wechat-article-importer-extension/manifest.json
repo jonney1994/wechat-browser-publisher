@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "公众号文章目录导入助手",
+  "version": "0.1.2",
+  "description": "在微信公众号编辑页选择本地文章目录，解析正文和封面，生成微信安全 HTML 并辅助填入编辑器。",
+  "permissions": ["activeTab", "scripting", "clipboardWrite"],
+  "host_permissions": ["https://mp.weixin.qq.com/*"],
+  "action": {
+    "default_title": "公众号文章目录导入助手",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mp.weixin.qq.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
